@@ -21,7 +21,7 @@ builder:
           password: env:UI5_PASSWORD    
         app:
           name: ZHRFLPEDOS
-          description: Upload eDossier AAHR
+          description: Upload eDossier AA-HR
           package: ZHRFLP_EDOS_AAHR
           transport: S4DK952883
         exclude:
