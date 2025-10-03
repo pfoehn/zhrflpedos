@@ -1,0 +1,1698 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001" Alias="SAP__self">
+            <Annotation Term="SAP__core.SchemaVersion" String="1.0.0"/>
+            <EntityType Name="ZHRFLP_EDOS_VH_EMPLOYEEType">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8"/>
+                <Property Name="Ename" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="Gbdat" Type="Edm.Date"/>
+                <Property Name="OrgehLz" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="OrgehBez" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="EmployeeType" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="EmployeeTypeBez" Type="Edm.String" Nullable="false" MaxLength="60"/>
+            </EntityType>
+            <EntityType Name="ZHRFLP_EDOS_VH_LEITZAHLType">
+                <Key>
+                    <PropertyRef Name="Leitzahl"/>
+                </Key>
+                <Property Name="Leitzahl" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="Bezeichnung" Type="Edm.String" Nullable="false" MaxLength="80"/>
+            </EntityType>
+            <EntityType Name="ZHRFLP_EDOS_VH_STATUSType">
+                <Key>
+                    <PropertyRef Name="StatusNr"/>
+                </Key>
+                <Property Name="StatusNr" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="Description" Type="Edm.String" Nullable="false" MaxLength="30"/>
+            </EntityType>
+            <EntityType Name="ZHRFLP_EDOS_VH_SCENARIO_AAHRType">
+                <Key>
+                    <PropertyRef Name="ScenarioType"/>
+                </Key>
+                <Property Name="ScenarioType" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="Description" Type="Edm.String" Nullable="false" MaxLength="30"/>
+                <Property Name="Sort" Type="Edm.Int32" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="ZHRFLP_EDOS_VH_EMPLOYEE_TYPEType">
+                <Key>
+                    <PropertyRef Name="EmployeeType"/>
+                </Key>
+                <Property Name="EmployeeType" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="EmployeeTypeBez" Type="Edm.String" Nullable="false" MaxLength="60"/>
+            </EntityType>
+            <EntityType Name="I_DraftAdministrativeDataType">
+                <Key>
+                    <PropertyRef Name="DraftUUID"/>
+                    <PropertyRef Name="DraftEntityType"/>
+                </Key>
+                <Property Name="DraftUUID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="DraftEntityType" Type="Edm.String" Nullable="false" MaxLength="30"/>
+                <Property Name="CreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="CreatedByUser" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="LastChangedByUser" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="DraftAccessType" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="ProcessingStartDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="InProcessByUser" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="DraftIsKeptByUser" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="EnqueueStartDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="DraftIsCreatedByMe" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="DraftIsLastChangedByMe" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="DraftIsProcessedByMe" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="CreatedByUserDescription" Type="Edm.String" Nullable="false" MaxLength="80"/>
+                <Property Name="LastChangedByUserDescription" Type="Edm.String" Nullable="false" MaxLength="80"/>
+                <Property Name="InProcessByUserDescription" Type="Edm.String" Nullable="false" MaxLength="80"/>
+            </EntityType>
+            <EntityType Name="DocumentType">
+                <Key>
+                    <PropertyRef Name="DocID"/>
+                    <PropertyRef Name="IsActiveEntity"/>
+                </Key>
+                <Property Name="DocID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="RequestID" Type="Edm.String" Nullable="false" MaxLength="8"/>
+                <Property Name="RequestPernr" Type="Edm.String" Nullable="false" MaxLength="8"/>
+                <Property Name="FullName" Type="Edm.String" Nullable="false" MaxLength="40"/>
+                <Property Name="RequestLz" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="LzRequestBez" Type="Edm.String" Nullable="false" MaxLength="80"/>
+                <Property Name="LzMitarbeiterShort" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="LzMitarbeiterBez" Type="Edm.String" Nullable="false" MaxLength="80"/>
+                <Property Name="RequestType" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="RequestComment" Type="Edm.String" Nullable="false"/>
+                <Property Name="ApprovalComment" Type="Edm.String" Nullable="false"/>
+                <Property Name="StatusNr" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="StatusBez" Type="Edm.String" Nullable="false" MaxLength="30"/>
+                <Property Name="ScenarioType" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="ScenarioBez" Type="Edm.String" Nullable="false" MaxLength="30"/>
+                <Property Name="Attachment" Type="Edm.Stream"/>
+                <Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="128"/>
+                <Property Name="MimeType" Type="Edm.String" Nullable="false" MaxLength="128"/>
+                <Property Name="CreatedOn" Type="Edm.Date"/>
+                <Property Name="CreatedAt" Type="Edm.TimeOfDay" Nullable="false"/>
+                <Property Name="CreatedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="CreatedByFullName" Type="Edm.String" Nullable="false" MaxLength="81"/>
+                <Property Name="ChangedOn" Type="Edm.Date"/>
+                <Property Name="ChangedAt" Type="Edm.TimeOfDay" Nullable="false"/>
+                <Property Name="ChangedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="ChangedByFullName" Type="Edm.String" Nullable="false" MaxLength="81"/>
+                <Property Name="WfStartedOn" Type="Edm.Date"/>
+                <Property Name="WfStartedAt" Type="Edm.TimeOfDay" Nullable="false"/>
+                <Property Name="WfStartedBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="WfStartedByFullName" Type="Edm.String" Nullable="false" MaxLength="81"/>
+                <Property Name="WfApprovalOn" Type="Edm.Date"/>
+                <Property Name="WfApprovalAt" Type="Edm.TimeOfDay" Nullable="false"/>
+                <Property Name="WfApprovalBy" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="WfApprovalByFullName" Type="Edm.String" Nullable="false" MaxLength="81"/>
+                <Property Name="WfApprovalDecision" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="WfApprovalDecisionBez" Type="Edm.String" Nullable="false" MaxLength="60"/>
+                <Property Name="Ticketnr" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="LocalLastChangedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="DraftEntityCreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="DraftEntityLastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="__EntityControl" Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.EntityControl"/>
+                <Property Name="__OperationControl" Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentOperationControl"/>
+                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.SAP__Message)" Nullable="false"/>
+                <NavigationProperty Name="DraftAdministrativeData" Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.I_DraftAdministrativeDataType"/>
+                <NavigationProperty Name="SiblingEntity" Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType"/>
+                <NavigationProperty Name="_Status" Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.ZHRFLP_EDOS_VH_STATUSType"/>
+            </EntityType>
+            <ComplexType Name="DocumentOperationControl">
+                <Property Name="Edit" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="startWorkflow" Type="Edm.Boolean" Nullable="false"/>
+            </ComplexType>
+            <ComplexType Name="EntityControl">
+                <Property Name="Deletable" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="Updatable" Type="Edm.Boolean" Nullable="false"/>
+            </ComplexType>
+            <ComplexType Name="SAP__Message">
+                <Property Name="code" Type="Edm.String" Nullable="false"/>
+                <Property Name="message" Type="Edm.String" Nullable="false"/>
+                <Property Name="target" Type="Edm.String"/>
+                <Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="false"/>
+                <Property Name="transition" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="numericSeverity" Type="Edm.Byte" Nullable="false"/>
+                <Property Name="longtextUrl" Type="Edm.String"/>
+            </ComplexType>
+            <Action Name="startWorkflow" EntitySetPath="_it" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType" Nullable="false"/>
+                <ReturnType Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType" Nullable="false"/>
+            </Action>
+            <Action Name="Resume" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType" Nullable="false"/>
+            </Action>
+            <Action Name="Discard" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType" Nullable="false"/>
+            </Action>
+            <Action Name="Activate" EntitySetPath="_it" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType" Nullable="false"/>
+                <ReturnType Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType" Nullable="false"/>
+            </Action>
+            <Action Name="Edit" EntitySetPath="_it" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType" Nullable="false"/>
+                <Parameter Name="PreserveChanges" Type="Edm.Boolean" Nullable="false"/>
+                <ReturnType Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType" Nullable="false"/>
+            </Action>
+            <Action Name="Prepare" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType" Nullable="false"/>
+            </Action>
+            <EntityContainer Name="Container">
+                <EntitySet Name="Document" EntityType="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType">
+                    <NavigationPropertyBinding Path="DraftAdministrativeData" Target="I_DraftAdministrativeData"/>
+                    <NavigationPropertyBinding Path="SiblingEntity" Target="Document"/>
+                    <NavigationPropertyBinding Path="_Status" Target="ZHRFLP_EDOS_VH_STATUS"/>
+                </EntitySet>
+                <EntitySet Name="I_DraftAdministrativeData" EntityType="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.I_DraftAdministrativeDataType"/>
+                <EntitySet Name="ZHRFLP_EDOS_VH_EMPLOYEE" EntityType="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.ZHRFLP_EDOS_VH_EMPLOYEEType"/>
+                <EntitySet Name="ZHRFLP_EDOS_VH_EMPLOYEE_TYPE" EntityType="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.ZHRFLP_EDOS_VH_EMPLOYEE_TYPEType"/>
+                <EntitySet Name="ZHRFLP_EDOS_VH_LEITZAHL" EntityType="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.ZHRFLP_EDOS_VH_LEITZAHLType"/>
+                <EntitySet Name="ZHRFLP_EDOS_VH_SCENARIO_AAHR" EntityType="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.ZHRFLP_EDOS_VH_SCENARIO_AAHRType"/>
+                <EntitySet Name="ZHRFLP_EDOS_VH_STATUS" EntityType="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.ZHRFLP_EDOS_VH_STATUSType"/>
+            </EntityContainer>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_EMPLOYEEType/Pernr">
+                <Annotation Term="SAP__common.Label" String="PerNr"/>
+                <Annotation Term="SAP__common.Text" Path="Ename"/>
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="PersNr"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Personalnummer"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_EMPLOYEEType/Ename">
+                <Annotation Term="SAP__common.Label" String="Name/Vorname"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="Name des Mitarbeiters bzw. Bewerbers"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Aufbereiteter Name des Mitarbeiters bzw. Bewerbers"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_EMPLOYEEType/Gbdat">
+                <Annotation Term="SAP__common.Label" String="Geburtstag"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_EMPLOYEEType/OrgehLz">
+                <Annotation Term="SAP__common.Label" String="Leitzahl"/>
+                <Annotation Term="SAP__common.Text" Path="OrgehBez"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/zhrflp_edos_vh_leitzahl/0001;ps='srvd-zui_hrflpedos_o4-0001';va='com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.et-zhrflp_edos_vh_employee.orgehlz'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="Objektkürzel"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Objektkürzel"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_EMPLOYEEType/OrgehBez">
+                <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="Objektbezeichnung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Objektbezeichnung"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_EMPLOYEEType/EmployeeType">
+                <Annotation Term="SAP__common.Label" String="Sicht"/>
+                <Annotation Term="SAP__common.Text" Path="EmployeeTypeBez"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/zhrflp_edos_vh_employee_type/0001;ps='srvd-zui_hrflpedos_o4-0001';va='com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.et-zhrflp_edos_vh_employee.employeetype'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+                <Annotation Term="SAP__common.FilterDefaultValue" String="C"/>
+                <Annotation Term="SAP__common.Heading" String="Gültigkeit"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Employee Type"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_EMPLOYEEType/EmployeeTypeBez">
+                <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="Kurzbeschreibung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Kurztext zu Festwerten"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_EMPLOYEEType">
+                <Annotation Term="SAP__common.Label" String="Value Help Employee"/>
+                <Annotation Term="SAP__common.SemanticKey">
+                    <Collection>
+                        <PropertyPath>Pernr</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZHRFLP_EDOS_VH_EMPLOYEE">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/OR SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group SAP__capabilities.SearchExpressions/phrase"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="Filterable" Bool="true"/>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="OrgehLz"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="EmployeeType"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_LEITZAHLType/Leitzahl">
+                <Annotation Term="SAP__common.Label" String="Leitzahl"/>
+                <Annotation Term="SAP__common.Text" Path="Bezeichnung"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="Objektkürzel"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Objektkürzel"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_LEITZAHLType/Bezeichnung">
+                <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="OE für Vertrag DE"/>
+                <Annotation Term="SAP__common.QuickInfo" String="OE für Vertrag DE"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_LEITZAHLType">
+                <Annotation Term="SAP__common.Label" String="Value Help Leitzahl für Filter"/>
+                <Annotation Term="SAP__common.SemanticKey">
+                    <Collection>
+                        <PropertyPath>Leitzahl</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZHRFLP_EDOS_VH_LEITZAHL">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/OR SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group SAP__capabilities.SearchExpressions/phrase"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_STATUSType/StatusNr">
+                <Annotation Term="SAP__common.Label" String="Status"/>
+                <Annotation Term="SAP__common.Text" Path="Description"/>
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="Status"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Status ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_STATUSType/Description">
+                <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="Bezeichnung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Description"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_STATUSType">
+                <Annotation Term="SAP__common.Label" String="Value Help Status"/>
+                <Annotation Term="SAP__common.SemanticKey">
+                    <Collection>
+                        <PropertyPath>StatusNr</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZHRFLP_EDOS_VH_STATUS">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_SCENARIO_AAHRType/ScenarioType">
+                <Annotation Term="SAP__common.Label" String="Szenario"/>
+                <Annotation Term="SAP__common.Text" Path="Description"/>
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="Szenario"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Scenario Type"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_SCENARIO_AAHRType/Description">
+                <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="Bezeichnung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Description"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_SCENARIO_AAHRType/Sort">
+                <Annotation Term="SAP__common.Label" String="Sortierung"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="Sort"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Sortierung Datensätze in WerteHilfeTabelle"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_SCENARIO_AAHRType">
+                <Annotation Term="SAP__common.Label" String="Value Help Scenario AAHR"/>
+                <Annotation Term="SAP__common.SemanticKey">
+                    <Collection>
+                        <PropertyPath>ScenarioType</PropertyPath>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.LineItem">
+                    <Collection>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Szenario"/>
+                            <PropertyValue Property="Value" Path="ScenarioType"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Bezeichnung"/>
+                            <PropertyValue Property="Value" Path="Description"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.LineItem" Qualifier="VH_SCENARIO_AAHR">
+                    <Collection>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Szenario"/>
+                            <PropertyValue Property="Value" Path="ScenarioType"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Bezeichnung"/>
+                            <PropertyValue Property="Value" Path="Description"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.PresentationVariant" Qualifier="VH_SCENARIO_AAHR">
+                    <Record>
+                        <PropertyValue Property="SortOrder">
+                            <Collection>
+                                <Record Type="SAP__common.SortOrderType">
+                                    <PropertyValue Property="Property" PropertyPath="Sort"/>
+                                    <PropertyValue Property="Descending" Bool="false"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZHRFLP_EDOS_VH_SCENARIO_AAHR">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_EMPLOYEE_TYPEType/EmployeeType">
+                <Annotation Term="SAP__common.Label" String="Code"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Code"/>
+                <Annotation Term="SAP__common.Text" Path="EmployeeTypeBez"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="Festwert"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_EMPLOYEE_TYPEType/EmployeeTypeBez">
+                <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Bezeichnung"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__common.Heading" String="Kurzbeschreibung"/>
+            </Annotations>
+            <Annotations Target="SAP__self.ZHRFLP_EDOS_VH_EMPLOYEE_TYPEType">
+                <Annotation Term="SAP__common.Label" String="Employee Type"/>
+                <Annotation Term="SAP__common.SemanticKey">
+                    <Collection>
+                        <PropertyPath>EmployeeType</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/ZHRFLP_EDOS_VH_EMPLOYEE_TYPE">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftEntityType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Entwurfsentitäts-ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/CreatedByUser">
+                <Annotation Term="SAP__common.Text" Path="CreatedByUserDescription"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/i_draftadministrativeuservh/0001;ps='srvd-zui_hrflpedos_o4-0001';va='com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.et-i_draftadministrativedata.createdbyuser'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Label" String="Entwurf angelegt von"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/LastChangedByUser">
+                <Annotation Term="SAP__common.Text" Path="LastChangedByUserDescription"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/i_draftadministrativeuservh/0001;ps='srvd-zui_hrflpedos_o4-0001';va='com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.et-i_draftadministrativedata.lastchangedbyuser'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Label" String="Entwurf zuletzt geändert von"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftAccessType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Entwurfszugriffstyp"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/InProcessByUser">
+                <Annotation Term="SAP__common.Text" Path="InProcessByUserDescription"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Entwurf wird bearbeitet von"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType">
+                <Annotation Term="SAP__common.Label" String="Verwaltungsdaten für Entwurf"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/I_DraftAdministrativeData">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/OR SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group SAP__capabilities.SearchExpressions/phrase"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="Filterable" Bool="true"/>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="CreationDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="LastChangeDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/DocID">
+                <Annotation Term="SAP__common.Label" String="DocumentId"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Heading" String="UUID"/>
+                <Annotation Term="SAP__common.QuickInfo" String="16 byte UUID in 16 bytes (raw format)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/RequestID">
+                <Annotation Term="SAP__common.Label" String="AntragNr"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Heading" String="AntragsNr"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Request Nr"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/RequestPernr">
+                <Annotation Term="SAP__common.Label" String="Mitarbeiter"/>
+                <Annotation Term="SAP__common.Text" Path="FullName">
+                    <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextFirst"/>
+                </Annotation>
+                <Annotation Term="SAP__common.FieldControl" EnumMember="SAP__common.FieldControlType/Mandatory"/>
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/zhrflp_edos_vh_employee/0001;ps='srvd-zui_hrflpedos_o4-0001';va='com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.et-zc_hrflpedos.requestpernr'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="PersNr"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Personalnummer"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/FullName">
+                <Annotation Term="SAP__common.Label" String="Name/Vorname"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Heading" String="Name des Mitarbeiters bzw. Bewerbers"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Aufbereiteter Name des Mitarbeiters bzw. Bewerbers"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/RequestLz">
+                <Annotation Term="SAP__common.Label" String="Leitzahl Request"/>
+                <Annotation Term="SAP__common.Text" Path="LzRequestBez"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="Leitzahl"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Leitzahl"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/LzRequestBez">
+                <Annotation Term="SAP__common.Label" String="Leitzahl Request Bezeichnung"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Heading" String="OE für Vertrag DE"/>
+                <Annotation Term="SAP__common.QuickInfo" String="OE für Vertrag DE"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/LzMitarbeiterShort">
+                <Annotation Term="SAP__common.Label" String="Leitzahl Mitarbeiter"/>
+                <Annotation Term="SAP__common.Text" Path="LzMitarbeiterBez">
+                    <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextFirst"/>
+                </Annotation>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/zhrflp_edos_vh_leitzahl/0001;ps='srvd-zui_hrflpedos_o4-0001';va='com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.et-zc_hrflpedos.lzmitarbeitershort'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="Objektkürzel"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Objektkürzel"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/LzMitarbeiterBez">
+                <Annotation Term="SAP__common.Label" String="Leitzahl Mitarbeiter Bezeichnung"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Heading" String="OE für Vertrag DE"/>
+                <Annotation Term="SAP__common.QuickInfo" String="OE für Vertrag DE"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/RequestType">
+                <Annotation Term="SAP__common.Label" String="RequestType"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="RequestType"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Request Type like ESS AAHR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/RequestComment">
+                <Annotation Term="SAP__common.Label" String="Antragsteller Kommentar"/>
+                <Annotation Term="SAP__UI.MultiLineText"/>
+                <Annotation Term="SAP__common.Heading" String="AA-HR Comment"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Requester Comment"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/ApprovalComment">
+                <Annotation Term="SAP__common.Label" String="Genehmigung Kommentar"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.MultiLineText"/>
+                <Annotation Term="SAP__common.Heading" String="Approval Comment"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Approval Comment"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/StatusNr">
+                <Annotation Term="SAP__common.Label" String="Status"/>
+                <Annotation Term="SAP__common.Text" Path="StatusBez">
+                    <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextFirst"/>
+                </Annotation>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/zhrflp_edos_vh_status/0001;ps='srvd-zui_hrflpedos_o4-0001';va='com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.et-zc_hrflpedos.statusnr'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+                <Annotation Term="SAP__common.Heading" String="Status"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Status ID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/StatusBez">
+                <Annotation Term="SAP__common.Label" String="Status Bezeichnung"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Heading" String="Bezeichnung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Description"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/ScenarioType">
+                <Annotation Term="SAP__common.Label" String="Szenario"/>
+                <Annotation Term="SAP__common.Text" Path="ScenarioBez">
+                    <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextFirst"/>
+                </Annotation>
+                <Annotation Term="SAP__common.FieldControl" EnumMember="SAP__common.FieldControlType/Mandatory"/>
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>../../../../srvd_f4/sap/zhrflp_edos_vh_scenario_aahr/0001;ps='srvd-zui_hrflpedos_o4-0001';va='com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.et-zc_hrflpedos.scenariotype'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.ValueListWithFixedValues"/>
+                <Annotation Term="SAP__common.Heading" String="Szenario"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Scenario Type"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/ScenarioBez">
+                <Annotation Term="SAP__common.Label" String="Szenario Bezeichnung"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Heading" String="Bezeichnung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Description"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/Attachment">
+                <Annotation Term="SAP__core.ContentDisposition">
+                    <Record>
+                        <PropertyValue Property="Filename" Path="FileName"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.MediaType" Path="MimeType"/>
+                <Annotation Term="SAP__core.AcceptableMediaTypes">
+                    <Collection>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Label" String="Attachment"/>
+                <Annotation Term="SAP__common.FieldControl" EnumMember="SAP__common.FieldControlType/Mandatory"/>
+                <Annotation Term="SAP__common.Heading" String="Attachment"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Upload Content Attachment"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/FileName">
+                <Annotation Term="SAP__common.Label" String="Dateiname"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Heading" String="Filename"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Upload Filename"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/MimeType">
+                <Annotation Term="SAP__core.IsMediaType"/>
+                <Annotation Term="SAP__common.Label" String="Mime Type"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Heading" String="MimeType"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Upload Mime Type"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/CreatedOn">
+                <Annotation Term="SAP__common.Label" String="Erfasst am"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Heading" String="Erfasst am"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Created on"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/CreatedAt">
+                <Annotation Term="SAP__common.Label" String="Erfasst um"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Heading" String="Erfasst um"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Created at"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/CreatedBy">
+                <Annotation Term="SAP__common.Label" String="Erfasst von"/>
+                <Annotation Term="SAP__common.Text" Path="CreatedByFullName">
+                    <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+                </Annotation>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="Erfasst von"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Created by"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/CreatedByFullName">
+                <Annotation Term="SAP__common.Label" String="Erfasst von"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/ChangedOn">
+                <Annotation Term="SAP__common.Label" String="Geändert am"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Heading" String="WF started on"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Workflow started on"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/ChangedAt">
+                <Annotation Term="SAP__common.Label" String="Geändert um"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Heading" String="WF started at"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Workflow started at"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/ChangedBy">
+                <Annotation Term="SAP__common.Label" String="Geändert von"/>
+                <Annotation Term="SAP__common.Text" Path="ChangedByFullName">
+                    <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+                </Annotation>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="WF started by"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Workflow started by"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/ChangedByFullName">
+                <Annotation Term="SAP__common.Label" String="Geändert von"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/WfStartedOn">
+                <Annotation Term="SAP__common.Label" String="Worfklow gestartet am"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Heading" String="WF started on"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Workflow started on"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/WfStartedAt">
+                <Annotation Term="SAP__common.Label" String="Workflow gestarted um"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Heading" String="WF started at"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Workflow started at"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/WfStartedBy">
+                <Annotation Term="SAP__common.Label" String="Workflow gestarted von"/>
+                <Annotation Term="SAP__common.Text" Path="WfStartedByFullName">
+                    <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+                </Annotation>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="WF started by"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Workflow started by"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/WfStartedByFullName">
+                <Annotation Term="SAP__common.Label" String="Workflow gestarted von"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/WfApprovalOn">
+                <Annotation Term="SAP__common.Label" String="Genehmigung am"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Heading" String="WF started on"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Workflow started on"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/WfApprovalAt">
+                <Annotation Term="SAP__common.Label" String="Genehmigung um"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Heading" String="WF started at"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Workflow started at"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/WfApprovalBy">
+                <Annotation Term="SAP__common.Label" String="Genehmigung von"/>
+                <Annotation Term="SAP__common.Text" Path="WfApprovalByFullName">
+                    <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+                </Annotation>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="WF started by"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Workflow started by"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/WfApprovalByFullName">
+                <Annotation Term="SAP__common.Label" String="Genehmigung von"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/WfApprovalDecision">
+                <Annotation Term="SAP__common.Label" String="Entscheid"/>
+                <Annotation Term="SAP__common.Text" Path="WfApprovalDecisionBez">
+                    <Annotation Term="SAP__UI.TextArrangement" EnumMember="SAP__UI.TextArrangementType/TextOnly"/>
+                </Annotation>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Heading" String="Entscheid"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Approval Decision"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/WfApprovalDecisionBez">
+                <Annotation Term="SAP__common.Label" String="Entscheid"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Bezeichnung"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Heading" String="Kurzbeschreibung"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/Ticketnr">
+                <Annotation Term="SAP__common.Label" String="ESS TicketNr"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Heading" String="Ticket Nr."/>
+                <Annotation Term="SAP__common.QuickInfo" String="HR ESS - Ticket Nr"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/LocalLastChangedAt">
+                <Annotation Term="SAP__common.Label" String="LocalLastChangedAt"/>
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Heading" String="Geänd. am"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Datum und Uhrzeit der letzten Änderung der lokalen Instanz"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/HasDraftEntity">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Hat Entwurf"/>
+                <Annotation Term="SAP__common.Heading" String="Hat Entw."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Entwurf - Kennzeichen - Hat Entwurfsdokument"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/DraftEntityCreationDateTime">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Entwurf angelegt am"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/DraftEntityLastChangeDateTime">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Entwurf zuletzt geändert am"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/HasActiveEntity">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Hat aktives Dokument"/>
+                <Annotation Term="SAP__common.Heading" String="Hat aktiv"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Entwurf - Kennzeichen - Hat aktives Dokument"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/IsActiveEntity">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Ist aktiv"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Entwurf - Kennzeichen - Ist aktives Dokument"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/__EntityControl">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/__OperationControl">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__UI.HiddenFilter"/>
+                <Annotation Term="SAP__UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/Document">
+                <Annotation Term="SAP__capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_Status"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.DraftRoot">
+                    <Record>
+                        <PropertyValue Property="DiscardAction" String="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.Discard"/>
+                        <PropertyValue Property="ActivationAction" String="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.Activate"/>
+                        <PropertyValue Property="EditAction" String="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.Edit"/>
+                        <PropertyValue Property="PreparationAction" String="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.Prepare"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/OR SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group SAP__capabilities.SearchExpressions/phrase"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="Filterable" Bool="true"/>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="RequestID"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="RequestPernr"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="LzMitarbeiterShort"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="RequestComment"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="ApprovalComment"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="StatusNr"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="ScenarioType"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="CreatedOn"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="CreatedAt"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="DraftEntityCreationDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="DraftEntityLastChangeDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>__EntityControl</PropertyPath>
+                                <PropertyPath>__OperationControl</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>RequestComment</PropertyPath>
+                                <PropertyPath>ApprovalComment</PropertyPath>
+                                <PropertyPath>__EntityControl</PropertyPath>
+                                <PropertyPath>__OperationControl</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Path="__EntityControl/Deletable"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Path="__EntityControl/Updatable"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection>
+                        <PropertyPath>LocalLastChangedAt</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.startWorkflow(SAP__self.DocumentType)">
+                <Annotation Term="SAP__core.OperationAvailable" Path="_it/__OperationControl/startWorkflow"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Edit(SAP__self.DocumentType)">
+                <Annotation Term="SAP__core.OperationAvailable" Path="_it/__OperationControl/Edit"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType">
+                <Annotation Term="SAP__common.Label" String="Projection View for ZR_HRFLPEDOS"/>
+                <Annotation Term="SAP__UI.Facets">
+                    <Collection>
+                        <Record Type="SAP__UI.CollectionFacet">
+                            <PropertyValue Property="Label" String="Antrag"/>
+                            <PropertyValue Property="ID" String="Request"/>
+                            <PropertyValue Property="Facets">
+                                <Collection>
+                                    <Record Type="SAP__UI.ReferenceFacet">
+                                        <PropertyValue Property="Label" String="Mitarbeiter"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@SAP__UI.FieldGroup#Mitarbeiter"/>
+                                    </Record>
+                                    <Record Type="SAP__UI.ReferenceFacet">
+                                        <PropertyValue Property="Label" String="Dokument"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@SAP__UI.FieldGroup#Dokument"/>
+                                    </Record>
+                                    <Record Type="SAP__UI.ReferenceFacet">
+                                        <PropertyValue Property="Label" String="Attachment"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@SAP__UI.FieldGroup#Attachment"/>
+                                    </Record>
+                                    <Record Type="SAP__UI.ReferenceFacet">
+                                        <PropertyValue Property="Label" String="Identifikation"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@SAP__UI.FieldGroup#Identifikation"/>
+                                    </Record>
+                                    <Record Type="SAP__UI.ReferenceFacet">
+                                        <PropertyValue Property="Label" String="Workflow"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@SAP__UI.FieldGroup#Workflow"/>
+                                    </Record>
+                                    <Record Type="SAP__UI.ReferenceFacet">
+                                        <PropertyValue Property="Label" String="Administration"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@SAP__UI.FieldGroup#Administration"/>
+                                    </Record>
+                                </Collection>
+                            </PropertyValue>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.FieldGroup" Qualifier="Administration">
+                    <Record>
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Erfasst von"/>
+                                    <PropertyValue Property="Value" Path="CreatedBy"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Erfasst am"/>
+                                    <PropertyValue Property="Value" Path="CreatedOn"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Erfasst um"/>
+                                    <PropertyValue Property="Value" Path="CreatedAt"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Geändert von"/>
+                                    <PropertyValue Property="Value" Path="ChangedBy"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Geändert am"/>
+                                    <PropertyValue Property="Value" Path="ChangedOn"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Geändert um"/>
+                                    <PropertyValue Property="Value" Path="ChangedAt"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.FieldGroup" Qualifier="Attachment">
+                    <Record>
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Attachment"/>
+                                    <PropertyValue Property="Value" Path="Attachment"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Kommentar"/>
+                                    <PropertyValue Property="Value" Path="RequestComment"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.FieldGroup" Qualifier="Dokument">
+                    <Record>
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Szenario"/>
+                                    <PropertyValue Property="Value" Path="ScenarioType"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Medium"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Status"/>
+                                    <PropertyValue Property="Value" Path="StatusNr"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Medium"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.FieldGroup" Qualifier="Identifikation">
+                    <Record>
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="AntragNr"/>
+                                    <PropertyValue Property="Value" Path="RequestID"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="ESS TicketNr"/>
+                                    <PropertyValue Property="Value" Path="Ticketnr"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Original Lz"/>
+                                    <PropertyValue Property="Value" Path="RequestLz"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Typ"/>
+                                    <PropertyValue Property="Value" Path="RequestType"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.FieldGroup" Qualifier="Mitarbeiter">
+                    <Record>
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Mitarbeiter"/>
+                                    <PropertyValue Property="Value" Path="RequestPernr"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Leitzahl"/>
+                                    <PropertyValue Property="Value" Path="LzMitarbeiterShort"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.FieldGroup" Qualifier="Workflow">
+                    <Record>
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Gestarted von"/>
+                                    <PropertyValue Property="Value" Path="WfStartedBy"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Gestarted am"/>
+                                    <PropertyValue Property="Value" Path="WfStartedOn"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Gestarted um"/>
+                                    <PropertyValue Property="Value" Path="WfStartedAt"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Genehmigung von"/>
+                                    <PropertyValue Property="Value" Path="WfApprovalBy"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Genehmigung am"/>
+                                    <PropertyValue Property="Value" Path="WfApprovalOn"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Genehmigung um"/>
+                                    <PropertyValue Property="Value" Path="WfApprovalAt"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Entscheid"/>
+                                    <PropertyValue Property="Value" Path="WfApprovalDecision"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                                <Record Type="SAP__UI.DataField">
+                                    <PropertyValue Property="Label" String="Kommentar"/>
+                                    <PropertyValue Property="Value" Path="ApprovalComment"/>
+                                    <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.HeaderInfo">
+                    <Record>
+                        <PropertyValue Property="TypeName" String="Antrag"/>
+                        <PropertyValue Property="TypeNamePlural" String="Anträge"/>
+                        <PropertyValue Property="Title">
+                            <Record Type="SAP__UI.DataField">
+                                <PropertyValue Property="Label" String="Antrag"/>
+                                <PropertyValue Property="Value" Path="RequestPernr"/>
+                            </Record>
+                        </PropertyValue>
+                        <PropertyValue Property="Description">
+                            <Record Type="SAP__UI.DataField">
+                                <PropertyValue Property="Value" Path="ScenarioType"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.Identification">
+                    <Collection>
+                        <Record Type="SAP__UI.DataFieldForAction">
+                            <PropertyValue Property="Label" String="Antrag an HR senden"/>
+                            <PropertyValue Property="Action" String="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.startWorkflow(com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType)"/>
+                            <PropertyValue Property="InvocationGrouping" EnumMember="SAP__UI.OperationGroupingType/Isolated"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.LineItem">
+                    <Collection>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Mitarbeiter"/>
+                            <PropertyValue Property="Value" Path="RequestPernr"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Bezeichnung"/>
+                            <PropertyValue Property="Value" Path="ScenarioBez"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Leitzahl"/>
+                            <PropertyValue Property="Value" Path="LzMitarbeiterShort"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Szenario"/>
+                            <PropertyValue Property="Value" Path="ScenarioType"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Status"/>
+                            <PropertyValue Property="Value" Path="StatusNr"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="AntragNr"/>
+                            <PropertyValue Property="Value" Path="RequestID"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Erfasst am"/>
+                            <PropertyValue Property="Value" Path="CreatedOn"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="ESS TicketNr"/>
+                            <PropertyValue Property="Value" Path="Ticketnr"/>
+                            <Annotation Term="SAP__UI.Importance" EnumMember="SAP__UI.ImportanceType/Low"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataFieldForAction">
+                            <PropertyValue Property="Label" String="Antrag an HR senden"/>
+                            <PropertyValue Property="Action" String="com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.startWorkflow(com.sap.gateway.srvd.zui_hrflpedos_o4.v0001.DocumentType)"/>
+                            <PropertyValue Property="InvocationGrouping" EnumMember="SAP__UI.OperationGroupingType/Isolated"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="RequestLz"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="RequestType"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="RequestComment"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="ApprovalComment"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="Attachment"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="CreatedAt"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="CreatedBy"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="ChangedOn"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="ChangedAt"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Geändert von"/>
+                            <PropertyValue Property="Value" Path="ChangedBy"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="WfStartedOn"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="WfStartedAt"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="WfStartedBy"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="WfApprovalOn"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="WfApprovalAt"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="WfApprovalBy"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Value" Path="WfApprovalDecision"/>
+                            <Annotation Term="SAP__UI.Hidden"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.PresentationVariant">
+                    <Record>
+                        <PropertyValue Property="SortOrder">
+                            <Collection>
+                                <Record Type="SAP__common.SortOrderType">
+                                    <PropertyValue Property="Property" PropertyPath="CreatedOn"/>
+                                    <PropertyValue Property="Descending" Bool="true"/>
+                                </Record>
+                                <Record Type="SAP__common.SortOrderType">
+                                    <PropertyValue Property="Property" PropertyPath="CreatedAt"/>
+                                    <PropertyValue Property="Descending" Bool="true"/>
+                                </Record>
+                                <Record Type="SAP__common.SortOrderType">
+                                    <PropertyValue Property="Property" PropertyPath="CreatedBy"/>
+                                    <PropertyValue Property="Descending" Bool="false"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Visualizations">
+                            <Collection>
+                                <AnnotationPath>@SAP__UI.LineItem</AnnotationPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>RequestPernr</PropertyPath>
+                        <PropertyPath>LzMitarbeiterShort</PropertyPath>
+                        <PropertyPath>ScenarioType</PropertyPath>
+                        <PropertyPath>StatusNr</PropertyPath>
+                        <PropertyPath>RequestID</PropertyPath>
+                        <PropertyPath>CreatedOn</PropertyPath>
+                        <PropertyPath>Ticketnr</PropertyPath>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="Communication.Contact">
+                    <Record/>
+                </Annotation>
+                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="SAP__aggregation.RollupType/None"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SupportedFormats">
+                    <Collection>
+                        <String>application/json</String>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Padding" Bool="true"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="HeaderFooter" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
+                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftUUID">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Entwurf (techn. ID)"/>
+                <Annotation Term="SAP__common.Heading" String="Entwurf (technische ID)"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Entwurf (technische ID)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/ProcessingStartDateTime">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Entwurf in Bearbeitung seit"/>
+                <Annotation Term="SAP__common.Heading" String="Entwurf in Bearb. seit"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftIsKeptByUser">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Entwurf beibeihalten von Benutzer"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/EnqueueStartDateTime">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Entwurf gesperrt seit"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftIsCreatedByMe">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Von mir erstellter Entwurf"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftIsLastChangedByMe">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Von mir zuletzt geänderter Entwurf"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/DraftIsProcessedByMe">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Von mir bearbeiteter Entwurf"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/CreatedByUserDescription">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Entwurf angelegt von (Beschreibung)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/LastChangedByUserDescription">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Entwurf zuletzt geändert von (Beschr.)"/>
+                <Annotation Term="SAP__common.Heading" String="Entwurf zuletzt geändert von (Beschreibung)"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Entwurf zuletzt geändert von (Beschreibung)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/InProcessByUserDescription">
+                <Annotation Term="SAP__UI.Hidden"/>
+                <Annotation Term="SAP__common.Label" String="Entwurf wird bearbeitet von (Beschr.)"/>
+                <Annotation Term="SAP__common.Heading" String="Entwurf wird bearbeitet von (Beschreibung)"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Entwurf wird bearbeitet von (Beschreibung)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/CreationDateTime">
+                <Annotation Term="SAP__common.Label" String="Entwurf angelegt am"/>
+            </Annotations>
+            <Annotations Target="SAP__self.I_DraftAdministrativeDataType/LastChangeDateTime">
+                <Annotation Term="SAP__common.Label" String="Entwurf zuletzt geändert am"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/__EntityControl/Deletable">
+                <Annotation Term="SAP__common.Label" String="Dyn. Methodensteuerg"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamische Methodensteuerung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamische Methodeneigenschaft"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/__EntityControl/Updatable">
+                <Annotation Term="SAP__common.Label" String="Dyn. Methodensteuerg"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamische Methodensteuerung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamische Methodeneigenschaft"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/__OperationControl/Edit">
+                <Annotation Term="SAP__common.Label" String="Dyn. Aktions-Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamisches Aktions-Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamische Aktionseigenschaft"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentType/__OperationControl/startWorkflow">
+                <Annotation Term="SAP__common.Label" String="Dyn. Aktions-Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamisches Aktions-Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamische Aktionseigenschaft"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentOperationControl/Edit">
+                <Annotation Term="SAP__common.Label" String="Dyn. Aktions-Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamisches Aktions-Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamische Aktionseigenschaft"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DocumentOperationControl/startWorkflow">
+                <Annotation Term="SAP__common.Label" String="Dyn. Aktions-Control"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamisches Aktions-Control"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamische Aktionseigenschaft"/>
+            </Annotations>
+            <Annotations Target="SAP__self.EntityControl/Deletable">
+                <Annotation Term="SAP__common.Label" String="Dyn. Methodensteuerg"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamische Methodensteuerung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamische Methodeneigenschaft"/>
+            </Annotations>
+            <Annotations Target="SAP__self.EntityControl/Updatable">
+                <Annotation Term="SAP__common.Label" String="Dyn. Methodensteuerg"/>
+                <Annotation Term="SAP__common.Heading" String="Dynamische Methodensteuerung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Dynamische Methodeneigenschaft"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Edit(SAP__self.DocumentType)/PreserveChanges">
+                <Annotation Term="SAP__common.Label" String="TRUE"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Datenelement zur Domäne BOOLE: TRUE (='X') und FALSE (=' ')"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

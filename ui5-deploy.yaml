@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: ch.ethz.apps.sapui5.zhrflpedos
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          url: https://ethisflp-d.ethz.ch
+          client: '330'
+          auth: basic
+          credentials: env:UI5_USERNAME
+          password: env:UI5_PASSWORD    
+        app:
+          name: ZHRFLPEDOS
+          description: Upload eDossier AAHR
+          package: ZHRFLP_EDOS_AAHR
+          transport: S4DK952883
+        exclude:
+          - /test/
